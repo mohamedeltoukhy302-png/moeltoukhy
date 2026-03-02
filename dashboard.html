@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم | Admin Dashboard</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Admin Specific Styles */
+        .admin-sidebar {
+            width: 250px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            right: 0;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .admin-content {
+            margin-right: 250px;
+            padding: 2rem;
+        }
+
+        .admin-nav-item {
+            padding: 1rem;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+
+        .admin-nav-item:hover,
+        .admin-nav-item.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--accent-color);
+        }
+
+        .section-hidden {
+            display: none;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        th,
+        td {
+            padding: 1rem;
+            text-align: right;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        th {
+            color: var(--accent-color);
+        }
+
+        .preview-img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .action-btn {
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            border: none;
+            margin-left: 5px;
+        }
+
+        .btn-delete {
+            background: rgba(255, 0, 0, 0.2);
+            color: #ff4d4d;
+        }
+
+        .btn-edit {
+            background: rgba(0, 255, 0, 0.2);
+            color: #00ff00;
+        }
+
+        @media (max-width: 768px) {
+            .admin-sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                flex-direction: row;
+                overflow-x: auto;
+            }
+
+            .admin-content {
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <div class="glass admin-sidebar">
+        <h3>Admin Panel</h3>
+        <div class="admin-nav-item active" onclick="showSection('designs')"><i class="fas fa-paint-brush"></i> التصميمات
+        </div>
+        <div class="admin-nav-item" onclick="showSection('videos')"><i class="fas fa-video"></i> الفيديوهات</div>
+        <div class="admin-nav-item" onclick="showSection('packages')"><i class="fas fa-box"></i> الباقات</div>
+        <div class="admin-nav-item" onclick="showSection('broadcasts')"><i class="fas fa-bullhorn"></i> العروض
+            (Broadcast)</div>
+        <div class="admin-nav-item" onclick="showSection('orders')"><i class="fas fa-shopping-cart"></i> الطلبات</div>
+    </div>
+
+    <!-- Content -->
+    <div class="admin-content">
+
+        <!-- Design Services -->
+        <div id="designs" class="section">
+            <div class="glass-card">
+                <h2>إدارة التصميمات</h2>
+                <form id="designForm">
+                    <input type="text" id="designTitle" placeholder="عنوان التصميم" required>
+                    <input type="file" id="designImage" accept="image/*" required>
+                    <button type="submit" class="btn btn-primary">إضافة تصميم</button>
+                    <div id="uploadProgress" style="display:none; color: var(--accent-color);">جاري الرفع...</div>
+                </form>
+                <div style="overflow-x:auto;">
+                    <table id="designTable">
+                        <thead>
+                            <tr>
+                                <th>الصورة</th>
+                                <th>العنوان</th>
+                                <th>إجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Video Services -->
+        <div id="videos" class="section section-hidden">
+            <div class="glass-card">
+                <h2>إدارة الفيديوهات</h2>
+                <form id="videoForm">
+                    <input type="text" id="videoTitle" placeholder="عنوان الفيديو" required>
+                    <input type="text" id="videoPrice" placeholder="السعر (مثال: 1000ج/دقيقة)">
+                    <select id="videoOrientation"
+                        style="padding:10px; border-radius:4px; border:1px solid rgba(255,255,255,0.2); background:rgba(255,255,255,0.1); color:white; margin-bottom:10px;">
+                        <option value="landscape" style="color:black;">عريض (Landscape 16:9)</option>
+                        <option value="portrait" style="color:black;">طولي (Portrait 9:16)</option>
+                        <option value="square" style="color:black;">مربع (Square 1:1)</option>
+                        <option value="portrait-4-5" style="color:black;">طولي (Portrait 4:5)</option>
+                    </select>
+                    <div
+                        style="margin-bottom: 15px; padding: 10px; background: rgba(255,255,255,0.05); border-radius: 8px;">
+                        <label style="display: block; margin-bottom: 8px; color: #ddd;">اختر <strong>ملف فيديو</strong>
+                            (أقل من 1 جيجابايت) <strong>أو</strong> ضع <strong>رابط</strong> خارجي:</label>
+                        <input type="file" id="videoFile" accept="video/mp4,video/x-m4v,video/*"
+                            style="margin-bottom: 10px; width: 100%;">
+                        <div style="text-align: center; margin-bottom: 10px; color: #888;">— أو —</div>
+                        <input type="url" id="videoUrl" placeholder="رابط الفيديو (YouTube / Drive)">
+                    </div>
+                    <button type="submit" class="btn btn-primary">إضافة فيديو</button>
+                    <div id="videoUploadProgress"
+                        style="display:none; color: var(--accent-color); margin-top: 10px; text-align: center;">جاري
+                        الرفع... الرجاء الانتظار.</div>
+                </form>
+                <div style="overflow-x:auto;">
+                    <table id="videoTable">
+                        <thead>
+                            <tr>
+                                <th>العنوان</th>
+                                <th>السعر</th>
+                                <th>الرابط</th>
+                                <th>إجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Packages -->
+        <div id="packages" class="section section-hidden">
+            <div class="glass-card">
+                <h2>إدارة الباقات</h2>
+                <form id="packageForm">
+                    <input type="text" id="pkgTitle" placeholder="اسم الباقة" required>
+                    <input type="text" id="pkgPrice" placeholder="السعر" required>
+                    <textarea id="pkgDetails" placeholder="تفاصيل الباقة" rows="3"></textarea>
+                    <label>
+                        <input type="checkbox" id="pkgFeatured"> عرض كـ "الأكثر مبيعاً"
+                    </label>
+                    <button type="submit" class="btn btn-primary">إضافة باقة</button>
+                </form>
+                <div style="overflow-x:auto;">
+                    <table id="packageTable">
+                        <thead>
+                            <tr>
+                                <th>الباقة</th>
+                                <th>السعر</th>
+                                <th>مميزة</th>
+                                <th>إجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Broadcasts -->
+        <div id="broadcasts" class="section section-hidden">
+            <div class="glass-card">
+                <h2>بث العروض (Broadcast Offers)</h2>
+                <p>إرسال عرض يظهر فوراً لجميع الزوار المتواجدين حالياً.</p>
+                <form id="broadcastForm">
+                    <input type="text" id="broadcastMsg" placeholder="رسالة العرض (مثال: خصم 50% لمدة ساعة!)" required>
+                    <button type="submit" class="btn btn-primary">إرسال العرض</button>
+                    <button type="button" id="stopBroadcastBtn" class="btn btn-secondary btn-delete"
+                        style="margin-top: 10px; width: 100%;">
+                        <i class="fas fa-ban"></i> إيقاف العرض الحالي
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Orders -->
+        <div id="orders" class="section section-hidden">
+            <div class="glass-card">
+                <h2>طلبات العملاء</h2>
+                <div style="overflow-x:auto;">
+                    <table id="ordersTable">
+                        <thead>
+                            <tr>
+                                <th>الاسم</th>
+                                <th>الهاتف</th>
+                                <th>الخدمة</th>
+                                <th>الوقت</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Supabase UMD (Global) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- App Scripts -->
+    <script src="../js/supabase.js"></script>
+    <script src="../js/admin.js"></script>
+    <script>
+        // Simple tab switching
+        window.showSection = (id) => {
+            document.querySelectorAll('.section').forEach(el => el.classList.add('section-hidden'));
+            document.getElementById(id).classList.remove('section-hidden');
+            document.querySelectorAll('.admin-nav-item').forEach(el => el.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+
+</html>

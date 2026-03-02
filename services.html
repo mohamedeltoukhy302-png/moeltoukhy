@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خدماتنا | محمد الطوخي</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="تصفح خدمات محمد الطوخي في تصميم الجرافيك، الهوية البصرية، وتصميم الفيديوهات والموشن جرافيك بالذكاء الاصطناعي.">
+    <meta name="keywords"
+        content="خدمات تصميم, تصميم جرافيك, موشن جرافيك, باقات تصميم, محمد الطوخي, AI Design Services">
+    <meta name="author" content="محمد الطوخي">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph (Social Media) -->
+    <meta property="og:title" content="خدماتنا | محمد الطوخي">
+    <meta property="og:description" content="تصفح خدمات تصميم الجرافيك والفيديو بالذكاء الاصطناعي.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://m-eltoukhy.com/services.html">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="glass">
+        <div class="logo">
+            <h2 id="adminPortalTrigger" style="cursor: pointer;">M.Eltoukhy</h2>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="services.html" class="active">خدماتنا</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div style="margin-top: 100px;"></div>
+
+
+    <!-- Design Services Section -->
+    <section id="designs">
+        <h2 style="text-align: center;">أعمال التصميم (Graphic Design)</h2>
+        <div class="design-grid" id="designGrid">
+            <!-- Designs injected here -->
+        </div>
+    </section>
+
+    <!-- Video Services Section -->
+    <section id="videos">
+        <h2 style="text-align: center;">أعمال الفيديو (Video Production)</h2>
+        <div class="video-grid" id="videoGrid">
+            <!-- Videos injected here -->
+        </div>
+    </section>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast glass">
+        <i class="fas fa-check-circle"></i> تم نسخ الرابط!
+    </div>
+
+    <!-- Universal Preview Modal -->
+    <div id="previewModal" class="preview-overlay">
+        <div class="preview-box">
+            <span class="close-btn" id="closePreview"
+                style="position:absolute; top:20px; right:20px; z-index:10;">&times;</span>
+            <div id="previewContent">
+                <!-- Content injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Supabase UMD (Global) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- App Scripts -->
+    <script src="js/supabase.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

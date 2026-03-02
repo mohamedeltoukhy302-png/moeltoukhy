@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محمد الطوخي | AI Designer</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="البورتفوليو الرسمي لمحمد الطوخي، مصمم جرافيك وفيديوهات بالذكاء الاصطناعي. اطلب تصميم هوية بصرية، موشن جرافيك، أو برومو إعلاني.">
+    <meta name="keywords"
+        content="محمد الطوخي, تصميم جرافيك, ذكاء اصطناعي, موشن جرافيك, فيديو, هوية بصرية, AI Designer, Graphic Design, Video Editing">
+    <meta name="author" content="محمد الطوخي">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph (Social Media) -->
+    <meta property="og:title" content="محمد الطوخي | AI Designer">
+    <meta property="og:description" content="مصمم جرافيك وفيديوهات بالذكاء الاصطناعي.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://m-eltoukhy.com/">
+
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="glass">
+        <div class="logo">
+            <h2 id="adminPortalTrigger" style="cursor: pointer;">M.Eltoukhy</h2>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="services.html">خدماتنا</a></li>
+                <li><a href="#contact">تواصل معنا</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Background Animations -->
+    <div class="background-animation">
+        <div class="bg-glow"></div>
+        <div class="bg-shape shape-1"></div>
+        <div class="bg-shape shape-2"></div>
+        <div class="bg-shape shape-3"></div>
+        <div class="bg-shape shape-4"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="glass-card" style="border: none; background: transparent; box-shadow: none;">
+            <h1>محمد الطوخي</h1>
+            <p>مصمم جرافيك وفيديوهات بالذكاء الاصطناعي</p>
+
+            <div class="hero-buttons">
+                <a href="https://wa.me/201115945453" target="_blank" class="btn btn-primary">
+                    <i class="fab fa-whatsapp"></i> تواصل معنا
+                </a>
+                <button id="orderBtn" class="btn btn-secondary">
+                    <i class="fas fa-edit"></i> اطلب خدمة
+                </button>
+                <a href="services.html" class="btn btn-secondary">
+                    <i class="fas fa-layer-group"></i> عرض الخدمات
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section id="packages" style="padding: 2rem 5%;">
+        <h2 style="text-align: center; margin-bottom: 2rem; color: white;">الباقات المميزة</h2>
+        <div class="packages-wrapper">
+            <div class="packages-track" id="packagesTrack">
+                <!-- Packages injected here -->
+                <div class="glass-card" style="text-align: center; width: 100%;">
+                    <i class="fas fa-spinner fa-spin fa-2x"></i>
+                </div>
+            </div>
+        </div>
+        <!-- Slider Navigation -->
+        <div class="slider-nav">
+            <button id="prevBtn" class="nav-btn"><i class="fas fa-chevron-right"></i></button>
+            <button id="nextBtn" class="nav-btn"><i class="fas fa-chevron-left"></i></button>
+        </div>
+    </section>
+
+    <!-- Request Modal -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content glass-card">
+            <span class="close-btn">&times;</span>
+            <h2>طلب خدمة جديدة</h2>
+            <form id="orderForm">
+                <input type="text" id="name" placeholder="الاسم بالكامل" required>
+                <input type="tel" id="phone" placeholder="رقم الهاتف (واتساب)" required>
+                <select id="serviceType" required>
+                    <option value="" disabled selected>اختر نوع الخدمة</option>
+                    <option value="برومو إعلاني">خدمة تصميم جرافيك</option>
+                    <option value="موشن جرافيك">فيديو / موشن جرافيك</option>
+                    <option value="هوية بصرية">باقة كاملة</option>
+                    <option value="أخرى">أخرى</option>
+                </select>
+                <textarea id="description" rows="4" placeholder="وصف المشروع..." required></textarea>
+                <button type="submit" class="btn btn-primary">إرسال الطلب</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast glass">
+        <i class="fas fa-check-circle"></i> تم إرسال طلبك بنجاح! سنتواصل معك قريباً.
+    </div>
+
+    <!-- Broadcast Popup -->
+    <div id="broadcastPopup" class="broadcast-popup glass glass-card">
+        <h3 style="color: var(--accent-color);">🔥 عرض خاص!</h3>
+        <p id="broadcastMessage">خصم 20% لفترة محدودة</p>
+    </div>
+
+    <!-- Supabase UMD (Global) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- App Scripts -->
+    <script src="js/supabase.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

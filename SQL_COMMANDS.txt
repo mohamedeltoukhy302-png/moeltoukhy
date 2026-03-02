@@ -1,0 +1,19 @@
+-- The "relation already exists" error is GOOD. It means your tables are ready!
+-- You only need to run this part now to fix the Image Upload.
+
+-- 1. STORAGE POLICIES (Fixes "new row violates row-level security policy")
+-- This allows you to upload images to the 'design-images' bucket.
+
+create policy "Allow Public Uploads 2"
+on storage.objects for insert
+with check ( bucket_id = 'design-images' );
+
+create policy "Allow Public Updates 2"
+on storage.objects for update
+using ( bucket_id = 'design-images' );
+
+create policy "Allow Public Deletes 2"
+on storage.objects for delete
+using ( bucket_id = 'design-images' );
+
+-- COPY ALL TEXT ABOVE THIS LINE --
